@@ -1,0 +1,5 @@
+doc/
+*.old
+*.zip
+*.xpi
+TODO

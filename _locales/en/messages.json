@@ -1,0 +1,42 @@
+{
+    "extensionDescription": {
+        "message": "Rotate and resize images",
+        "description": "Description of the extension"
+    },
+    "contextMenuTitle_rotate_left_90": {
+        "message": "Rotate Left 90°",
+        "description": "ContextMenu title for rotating image left 90 degrees"
+    },
+    "contextMenuTitle_rotate_left_180": {
+        "message": "Rotate Left 180°",
+        "description": "ContextMenu title for rotating image left 180 degrees"
+    },
+    "contextMenuTitle_rotate_right_90": {
+        "message": "Rotate Right 90°",
+        "description": "ContextMenu title for rotating image right 90 degrees"
+    },
+    "contextMenuTitle_rotate_right_180": {
+        "message": "Rotate Right 180°",
+        "description": "ContextMenu title for rotating image right 180 degrees"
+    },
+    "contextMenuTitle_increase_size_150": {
+        "message": "Increase Size 150%",
+        "description": "ContextMenu title for increasing the size of the image by 150%"
+    },
+    "contextMenuTitle_decrease_size_50": {
+        "message": "Decrease Size 50%",
+        "description": "ContextMenu title for decreasing the size of the image to 50%"
+    },
+    "contextMenuTitle_free_resize": {
+        "message": "Arbitrary Resizing",
+        "description": "ContextMenu title for freely resizing the image"
+    },
+    "contextMenuTitle_free_rotate": {
+        "message": "Arbitrary Rotation",
+        "description": "ContextMenu title for freely rotating the image"
+    },
+    "contextMenuTitle_raise_image": {
+        "message": "Raise Image",
+        "description": "ContextMenu title for raising the image on top of other elements"
+    }
+}

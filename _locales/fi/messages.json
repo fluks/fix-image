@@ -1,0 +1,42 @@
+{
+    "extensionDescription": {
+        "message": "Käännä ja muuta kuvien kokoa",
+        "description": "Description of the extension"
+    },
+    "contextMenuTitle_rotate_left_90": {
+        "message": "Käännä vasemmalle 90°",
+        "description": "ContextMenu title for rotating image left 90 degrees"
+    },
+    "contextMenuTitle_rotate_left_180": {
+        "message": "Käännä vasemmalle 180°",
+        "description": "ContextMenu title for rotating image left 180 degrees"
+    },
+    "contextMenuTitle_rotate_right_90": {
+        "message": "Käännä oikealle 90°",
+        "description": "ContextMenu title for rotating image right 90 degrees"
+    },
+    "contextMenuTitle_rotate_right_180": {
+        "message": "Käännä oikealle 180°",
+        "description": "ContextMenu title for rotating image right 180 degrees"
+    },
+    "contextMenuTitle_increase_size_150": {
+        "message": "Suurenna kuvaa 150%",
+        "description": "ContextMenu title for increasing the size of the image by 150%"
+    },
+    "contextMenuTitle_decrease_size_50": {
+        "message": "Pienennä kuvaa 50%",
+        "description": "ContextMenu title for decreasing the size of the image to 50%"
+    },
+    "contextMenuTitle_free_resize": {
+        "message": "Muuta kuvan kokoa vapaasti",
+        "description": "ContextMenu title for freely resizing the image"
+    },
+    "contextMenuTitle_free_rotate": {
+        "message": "Käännä kuvaa vapaasti",
+        "description": "ContextMenu title for freely rotating the image"
+    },
+    "contextMenuTitle_raise_image": {
+        "message": "Nosta kuva",
+        "description": "ContextMenu title for raising the image on top of other elements"
+    }
+}

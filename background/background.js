@@ -1,0 +1,96 @@
+'use strict';
+
+const _M = browser.i18n.getMessage;
+
+let numSeparator = 1;
+/**
+ * @return {Object}
+ */
+const createSeparator = () => {
+    return {
+        id: 'separator' + numSeparator++,
+        contexts: [ 'image' ],
+        type: 'separator',
+    };
+};
+
+browser.contextMenus.create({
+    id: 'left-90',
+    contexts: [ 'image' ],
+    title: _M('contextMenuTitle_rotate_left_90'),
+});
+
+browser.contextMenus.create({
+    id: 'left-180',
+    contexts: [ 'image' ],
+    title: _M('contextMenuTitle_rotate_left_180'),
+});
+
+browser.contextMenus.create({
+    id: 'right-90',
+    contexts: [ 'image' ],
+    title: _M('contextMenuTitle_rotate_right_90'),
+});
+
+browser.contextMenus.create({
+    id: 'right-180',
+    contexts: [ 'image' ],
+    title: _M('contextMenuTitle_rotate_right_180'),
+});
+
+browser.contextMenus.create(createSeparator());
+
+browser.contextMenus.create({
+    id: 'size-150',
+    contexts: [ 'image' ],
+    title: _M('contextMenuTitle_increase_size_150'),
+});
+
+browser.contextMenus.create({
+    id: 'size-50',
+    contexts: [ 'image' ],
+    title: _M('contextMenuTitle_decrease_size_50'),
+});
+
+browser.contextMenus.create(createSeparator());
+
+browser.contextMenus.create({
+    id: 'free-resize',
+    contexts: [ 'image' ],
+    title: _M('contextMenuTitle_free_resize'),
+});
+
+browser.contextMenus.create({
+    id: 'free-rotate',
+    contexts: [ 'image' ],
+    title: _M('contextMenuTitle_free_rotate'),
+});
+
+browser.contextMenus.create(createSeparator());
+
+let raiseImageChecked = true;
+browser.contextMenus.create({
+    id: 'raise-image',
+    contexts: [ 'image' ],
+    title: _M('contextMenuTitle_raise_image'),
+    type: 'checkbox',
+    checked: true,
+    onclick: () => {
+        raiseImageChecked = !raiseImageChecked;
+    },
+});
+
+/**
+ * Send the id of the image operation to the tab's listener.
+ * @param info Not used.
+ * @param tab Details about the tab where the click took place.
+ */
+browser.contextMenus.onClicked.addListener((info, tab) => {
+    const id = info.menuItemId;
+    if (id.includes('separator') || id.includes('raise-image'))
+        return;
+
+    browser.tabs.sendMessage(tab.id, {
+        id: id, src: info.srcUrl, raiseImage: raiseImageChecked
+    });
+});
