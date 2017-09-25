@@ -28,6 +28,7 @@
     },
 
     "permissions": [
+        "storage",
         "activeTab",
         "contextMenus"
     ]

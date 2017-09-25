@@ -2,13 +2,13 @@
 
 const _M = browser.i18n.getMessage;
 
-let numSeparator = 1;
+let g_numSeparator = 1;
 /**
  * @return {Object}
  */
 const createSeparator = () => {
     return {
-        id: 'separator' + numSeparator++,
+        id: 'separator' + g_numSeparator++,
         contexts: [ 'image' ],
         type: 'separator',
     };
@@ -68,15 +68,27 @@ browser.contextMenus.create({
 
 browser.contextMenus.create(createSeparator());
 
-let raiseImageChecked = true;
+/**
+ * @param error {String}
+ */
+const onStorageError = (error) => {
+    console.log(`Storage error: ${error}`);
+};
+
+let g_raiseImageChecked = true;
+browser.storage.local.get('raiseImageChecked').then(
+    checked => { g_raiseImageChecked = checked; },
+    onStorageError);
 browser.contextMenus.create({
     id: 'raise-image',
     contexts: [ 'image' ],
     title: _M('contextMenuTitle_raise_image'),
     type: 'checkbox',
-    checked: true,
+    checked: g_raiseImageChecked,
     onclick: () => {
-        raiseImageChecked = !raiseImageChecked;
+        g_raiseImageChecked = !g_raiseImageChecked;
+        browser.storage.local.set({ raiseImageChecked: g_raiseImageChecked })
+            .then(onStorageError);
     },
 });
 
@@ -91,6 +103,8 @@ browser.contextMenus.onClicked.addListener((info, tab) => {
         return;
 
     browser.tabs.sendMessage(tab.id, {
-        id: id, src: info.srcUrl, raiseImage: raiseImageChecked
+        id: id,
+        src: info.srcUrl,
+        raiseImageChecked: g_raiseImageChecked,
     });
 });

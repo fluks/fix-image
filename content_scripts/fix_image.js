@@ -177,7 +177,7 @@ const dispatchOperation = (message) => {
         }
     }
 
-    if (message.raiseImage)
+    if (message.raiseImageChecked)
         raiseImage();
 
     switch (message.id) {
