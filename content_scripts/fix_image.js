@@ -1,6 +1,6 @@
 'use strict';
 
-let lastClickedImage = null;
+let g_lastClickedImage = null;
 
 /**
  * @param transform {String}
@@ -44,32 +44,32 @@ const newTransform = (transform, rotation) => {
  * @param message
  */
 const doOperationOnImage = (message) => {
-    const transform = lastClickedImage.style.transform;
+    const transform = g_lastClickedImage.style.transform;
     switch (message.id) {
         case 'size-150':
-            lastClickedImage.width *= 1.5;
-            lastClickedImage.height *= 1.5;
+            g_lastClickedImage.width *= 1.5;
+            g_lastClickedImage.height *= 1.5;
             break;
         case 'size-50':
-            lastClickedImage.width *= 0.5;
-            lastClickedImage.height *= 0.5;
+            g_lastClickedImage.width *= 0.5;
+            g_lastClickedImage.height *= 0.5;
             break;
         case 'left-90':
-            lastClickedImage.style.transform = newTransform(transform, -90);
+            g_lastClickedImage.style.transform = newTransform(transform, -90);
             break;
         case 'left-180':
-            lastClickedImage.style.transform = newTransform(transform, -180);
+            g_lastClickedImage.style.transform = newTransform(transform, -180);
             break;
         case 'right-90':
-            lastClickedImage.style.transform = newTransform(transform, 90);
+            g_lastClickedImage.style.transform = newTransform(transform, 90);
             break;
         case 'right-180':
-            lastClickedImage.style.transform = newTransform(transform, 180);
+            g_lastClickedImage.style.transform = newTransform(transform, 180);
             break;
         default: console.log(`No such operation: ${message.id}`);
     }
 
-    lastClickedImage = null;
+    g_lastClickedImage = null;
 };
 
 /**
@@ -77,21 +77,21 @@ const doOperationOnImage = (message) => {
  */
 const startResizing = (e) => {
     e.preventDefault();
-    lastClickedImage.removeEventListener('mousedown', startResizing);
+    g_lastClickedImage.removeEventListener('mousedown', startResizing);
 
     const oldX = e.clientX,
-          oldWidth = lastClickedImage.width,
-          oldHeight = lastClickedImage.height;
+          oldWidth = g_lastClickedImage.width,
+          oldHeight = g_lastClickedImage.height;
     
     const resize = (ev) => {
-        lastClickedImage.width = ev.clientX - oldX;
-        lastClickedImage.height = (ev.clientX - oldX) / oldWidth * oldHeight;
+        g_lastClickedImage.width = ev.clientX - oldX;
+        g_lastClickedImage.height = (ev.clientX - oldX) / oldWidth * oldHeight;
     };
 
     const stopResizing = () => {
         document.removeEventListener('mousemove', resize);
         document.removeEventListener('mouseup', stopResizing);
-        lastClickedImage = null;
+        g_lastClickedImage = null;
     };
 
     document.addEventListener('mousemove', resize);
@@ -101,7 +101,7 @@ const startResizing = (e) => {
 /**
  */
 const freelyResizeImage = () => {
-    lastClickedImage.addEventListener('mousedown', startResizing);
+    g_lastClickedImage.addEventListener('mousedown', startResizing);
 };
 
 /**
@@ -125,23 +125,23 @@ const mouseAngle = (newX, newY, oldX, oldY) => {
  */
 const startRotating = (e) => {
     e.preventDefault();
-    lastClickedImage.removeEventListener('mousedown', startRotating);
+    g_lastClickedImage.removeEventListener('mousedown', startRotating);
 
     // Center of image.
-    /*const oldX = lastClickedImage.offsetLeft + (lastClickedImage.width / 2),*/
-    /*oldY = lastClickedImage.offsetTop + (lastClickedImage.height / 2);*/
+    /*const oldX = g_lastClickedImage.offsetLeft + (g_lastClickedImage.width / 2),*/
+    /*oldY = g_lastClickedImage.offsetTop + (g_lastClickedImage.height / 2);*/
     const oldX = e.clientX,
           oldY = e.clientY;
 
     const rotate = (ev) => {
         const angle = mouseAngle(ev.clientX, ev.clientY, oldX, oldY);
-        lastClickedImage.style.transform = `rotate(${angle}deg)`;
+        g_lastClickedImage.style.transform = `rotate(${angle}deg)`;
     };
 
     const stopRotating = () => {
         document.removeEventListener('mousemove', rotate);
         document.removeEventListener('mouseup', stopRotating);
-        lastClickedImage = null;
+        g_lastClickedImage = null;
     };
 
     document.addEventListener('mousemove', rotate);
@@ -151,14 +151,14 @@ const startRotating = (e) => {
 /**
  */
 const freelyRotateImage = () => {
-    lastClickedImage.addEventListener('mousedown', startRotating);
+    g_lastClickedImage.addEventListener('mousedown', startRotating);
 };
 
 /**
  */
 const raiseImage = () => {
-    lastClickedImage.style.position = 'absolute';
-    lastClickedImage.style.zIndex = 1000;
+    g_lastClickedImage.style.position = 'absolute';
+    g_lastClickedImage.style.zIndex = 1000;
 };
 
 /**
@@ -168,10 +168,10 @@ const dispatchOperation = (message) => {
     /* Sometimes the contextmenu event listener haven't been called and the
      * image is null. Find the image by src.
      */
-    if (!lastClickedImage) {
-        lastClickedImage = Array.from(document.getElementsByTagName('img'))
+    if (!g_lastClickedImage) {
+        g_lastClickedImage = Array.from(document.getElementsByTagName('img'))
             .find(i => i.src === message.src);
-        if (!lastClickedImage) {
+        if (!g_lastClickedImage) {
             console.log(`Can't find image with src: ${message.src}`);
             return;
         }
@@ -208,7 +208,7 @@ const saveLastClickedImage = (e) => {
     if (e.target.tagName !== 'IMG')
         return;
 
-    lastClickedImage = e.target;
+    g_lastClickedImage = e.target;
 };
 
 document.addEventListener('contextmenu', saveLastClickedImage);
