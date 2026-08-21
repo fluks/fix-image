@@ -13,17 +13,13 @@ firefox_files := \
 chromium_files := \
 	$(common_files)
 
-# My node version is old, this adds Array.includes support.
-node := node --harmony_array_includes
-# Needed if you want to pass options for node.
-web-ext := ~/.npm-global/bin/web-ext
-firefox-bin := ~/Downloads/firefox_dev/firefox
+firefox-bin := ~/programs/firefox_dev/firefox
 ff-profile := dev-edition-default
 
 .PHONY: run firefox chromium clean change_to_firefox change_to_chromium lint doc
 
 run:
-	$(node) $(web-ext) \
+	 web-ext \
 		-f $(firefox-bin) \
 		-u https://en.wikipedia.org/wiki/Main_Page \
 		-u about:debugging \
