@@ -1,5 +1,11 @@
 'use strict';
 
+(function() {
+if (window.fixImageLoaded) {
+    return;
+}
+window.fixImageLoaded = true;
+
 let g_lastClickedImage = null;
 
 /**
@@ -213,3 +219,4 @@ const saveLastClickedImage = (e) => {
 
 document.addEventListener('contextmenu', saveLastClickedImage);
 browser.runtime.onMessage.addListener(dispatchOperation);
+})();
