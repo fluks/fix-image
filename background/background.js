@@ -97,14 +97,24 @@ browser.contextMenus.create({
  * @param info Not used.
  * @param tab Details about the tab where the click took place.
  */
-browser.contextMenus.onClicked.addListener((info, tab) => {
+browser.contextMenus.onClicked.addListener(async (info, tab) => {
     const id = info.menuItemId;
     if (id.includes('separator') || id.includes('raise-image'))
         return;
 
-    browser.tabs.sendMessage(tab.id, {
-        id: id,
-        src: info.srcUrl,
-        raiseImageChecked: g_raiseImageChecked,
-    });
+    try {
+        await browser.tabs.executeScript(tab.id, {
+            allFrames: true,
+            file: '/content_scripts/fix_image.js',
+            matchAboutBlank: true,
+        });
+        browser.tabs.sendMessage(tab.id, {
+            id: id,
+            src: info.srcUrl,
+            raiseImageChecked: g_raiseImageChecked,
+        });
+    }
+    catch (error) {
+        console.error(`Doing action ${id} failed: ${error}`);
+    }
 });
