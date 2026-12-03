@@ -23,6 +23,8 @@
         "scripts": [ "background/background.js" ]
     },
 
+    "web_accessible_resources": [ "/content_scripts/rotate.svg" ],
+
     "permissions": [
         "storage",
         "activeTab",

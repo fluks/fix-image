@@ -97,6 +97,7 @@ const startResizing = (e) => {
     const stopResizing = () => {
         document.removeEventListener('mousemove', resize);
         document.removeEventListener('mouseup', stopResizing);
+        g_lastClickedImage.style.cursor = 'default';
         g_lastClickedImage = null;
     };
 
@@ -107,6 +108,7 @@ const startResizing = (e) => {
 /**
  */
 const freelyResizeImage = () => {
+    g_lastClickedImage.style.cursor = 'nwse-resize';
     g_lastClickedImage.addEventListener('mousedown', startResizing);
 };
 
@@ -147,6 +149,7 @@ const startRotating = (e) => {
     const stopRotating = () => {
         document.removeEventListener('mousemove', rotate);
         document.removeEventListener('mouseup', stopRotating);
+        g_lastClickedImage.style.cursor = 'default';
         g_lastClickedImage = null;
     };
 
@@ -157,6 +160,8 @@ const startRotating = (e) => {
 /**
  */
 const freelyRotateImage = () => {
+    const cursorUrl = browser.runtime.getURL('/content_scripts/rotate.svg');
+    g_lastClickedImage.style.cursor = `url(${cursorUrl}), auto`;
     g_lastClickedImage.addEventListener('mousedown', startRotating);
 };
 
