@@ -35,6 +35,8 @@
         "default_popup": "browser_action/index.html"
     },
 
+    "web_accessible_resources": [ "/content_scripts/rotate.svg" ],
+
     "permissions": [
         "storage",
         "activeTab",
