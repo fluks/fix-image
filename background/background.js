@@ -124,13 +124,15 @@ async function injectContentScript(message, sender, sendResponse) {
         return;
     }
 
-    const u = new URL(sender.tab.url);
-    console.log(u);
     try {
-        const res = await browser.contentScripts.register({
-            matches: `${u.origin}${u.pathname}`,
+        const res = (await browser.tabs.query({
+            active: true,
+            currentWindow: true,
+        }))[0];
+        await browser.tabs.executeScript(res.id, {
             allFrames: true,
-            js: [ '/content_scripts/from_browser_action.js' ],
+            file: '/content_scripts/fix_image.js',
+            matchAboutBlank: true,
         });
         sendResponse({ done: true, });
     }

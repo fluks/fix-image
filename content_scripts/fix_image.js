@@ -222,6 +222,19 @@ const saveLastClickedImage = (e) => {
     g_lastClickedImage = e.target;
 };
 
+const mediaClickListener = (e, message) => {
+    dispatchOperation(message);
+};
+
+const actionFromBrowserAction = (message) => {
+    if (!message.fromBrowserAction) {
+        return;
+    }
+
+    document.addEventListener('click', (e) => mediaClickListener(e, message), { once: true, });
+};
+
 document.addEventListener('contextmenu', saveLastClickedImage);
 browser.runtime.onMessage.addListener(dispatchOperation);
+browser.runtime.onMessage.addListener(actionFromBrowserAction);
 })();

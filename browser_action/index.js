@@ -1,7 +1,10 @@
+const g_raiseImage = document.querySelector('#raise_image');
+
 function enableButton(button) {
     button.disabled = false;
     button.addEventListener('click', () => {
         browser.runtime.sendMessage({
+            fromBrowserAction: true,
             id: button.getAttribute('id'),
             raiseImageChecked: document.querySelector('#raise_image').checked,
         });
@@ -13,4 +16,18 @@ async function injectContentScript() {
     Array.from(document.querySelectorAll('button')).forEach(b => enableButton(b));
 }
 
-document.addEventListener('', injectContentScript);
+function changeRaiseImage(e) {
+    browser.storage.local.set({
+        raiseImageChecked: e.target.checked,
+    });
+}
+
+function main() {
+    browser.storage.local.get('raiseImageChecked', (options) => {
+        g_raiseImage.checked = options.raiseImageChecked;
+    });
+    injectContentScript();
+    g_raiseImage.addEventListener('click', changeRaiseImage);
+}
+
+document.addEventListener('DOMContentLoaded', main);
