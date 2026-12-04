@@ -30,6 +30,18 @@
         "scripts": [ "background/background.js" ]
     },
 
+    "browser_action": {
+        "browser_style": true,
+        "default_icon": {
+            "16": "data/logo.svg",
+            "48": "data/logo.svg",
+            "96": "data/logo.svg",
+            "128": "data/logo.svg"
+        },
+        "default_title": "Fix Image",
+        "default_popup": "browser_action/index.html"
+    },
+
     "permissions": [
         "storage",
         "activeTab",

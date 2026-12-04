@@ -108,3 +108,25 @@ browser.contextMenus.onClicked.addListener((info, tab) => {
         raiseImageChecked: g_raiseImageChecked,
     });
 });
+
+async function injectContentScript(message, sender, sendResponse) {
+    if (!message.inject) {
+        return;
+    }
+
+    const u = new URL(sender.tab.url);
+    console.log(u);
+    try {
+        const res = await browser.contentScripts.register({
+            matches: `${u.origin}${u.pathname}`,
+            allFrames: true,
+            js: [ '/content_scripts/from_browser_action.js' ],
+        });
+        sendResponse({ done: true, });
+    }
+    catch (error) {
+        console.log(`Error injecting content script: ${error}`);
+    }
+}
+
+browser.runtime.onMessage.addListener(injectContentScript);
