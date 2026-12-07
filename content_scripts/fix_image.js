@@ -62,16 +62,16 @@ const doOperationOnImage = (message) => {
             g_lastClickedImage.height *= 0.5;
             break;
         case 'left-90':
-            g_lastClickedImage.style.transform = newTransform(transform, -90);
+            g_lastClickedImage.style.setProperty('transform', newTransform(transform, -90), 'important');
             break;
         case 'left-180':
-            g_lastClickedImage.style.transform = newTransform(transform, -180);
+            g_lastClickedImage.style.setProperty('transform', newTransform(transform, -180), 'important');
             break;
         case 'right-90':
-            g_lastClickedImage.style.transform = newTransform(transform, 90);
+            g_lastClickedImage.style.setProperty('transform', newTransform(transform, 90), 'important');
             break;
         case 'right-180':
-            g_lastClickedImage.style.transform = newTransform(transform, 180);
+            g_lastClickedImage.style.setProperty('transform', newTransform(transform, 180), 'important');
             break;
         default: console.log(`No such operation: ${message.id}`);
     }
@@ -144,7 +144,7 @@ const startRotating = (e) => {
 
     const rotate = (ev) => {
         const angle = mouseAngle(ev.clientX, ev.clientY, oldX, oldY);
-        g_lastClickedImage.style.transform = `rotate(${angle}deg)`;
+        g_lastClickedImage.style.setProperty('transform', `rotate(${angle}deg)`, 'important');
     };
 
     const stopRotating = () => {
@@ -212,27 +212,75 @@ const dispatchOperation = (message) => {
 
 /**
  * Save the image element that was right-clicked on the last time.
- * @param e {MouseEvent}
+ * @param event_ {MouseEvent}
  */
-const saveLastClickedImage = (e) => {
-    if (e.button !== 2)
+const saveLastClickedImage = (event_) => {
+    if (event_.button !== 2)
         return;
-    if (e.target.tagName !== 'IMG')
+    const tag = event_.target.tagName;
+    if (!(g_fixableElements.map(e => e.toUpperCase()).some(e => e === tag)))
         return;
 
-    g_lastClickedImage = e.target;
+    g_lastClickedImage = event_.target;
 };
 
-const mediaClickListener = (e, message) => {
+let g_boundChangeCursor;
+/**
+ * Listener for mouse button press originated from browser action.
+ * @function mediaClickListener
+ * @param event_ {MouseEvent}
+ * @param message {Object}
+ */
+const mediaClickListener = (event_, message) => {
+    event_.preventDefault();
+
+    document.removeEventListener('mouseover', g_boundChangeCursor);
+
+    const tag = event_.target.tagName;
+    if (!(g_fixableElements.map(e => e.toUpperCase()).some(e => e === tag)))
+        return;
+
+    g_lastClickedImage = event_.target;
     dispatchOperation(message);
 };
 
+/**
+ * @function changeCursor
+ * @param message {Object}
+ * @param event_ {MouseEvent}
+ */
+const changeCursor = (message, event_) => {
+    const tag = event_.target.tagName;
+    if (!(g_fixableElements.map(e => e.toUpperCase()).some(e => e === tag)))
+        return;
+
+    let cursor;
+    if (message.id.includes('size')) {
+        cursor = 'nwse-resize';
+    }
+    else {
+        const cursorUrl = browser.runtime.getURL('/content_scripts/rotate.svg');
+        cursor = `url(${cursorUrl}), auto`;
+    }
+    event_.target.style.setProperty('cursor', cursor, 'important');
+
+    event_.target.addEventListener('mouseout', (e) => {
+        e.target.style.setProperty('cursor', 'default', 'important');
+    }, { once: true, });
+};
+
+/**
+ * @function actionFromBrowserAction
+ * @param message {Object}
+ */
 const actionFromBrowserAction = (message) => {
     if (!message.fromBrowserAction) {
         return;
     }
 
-    document.addEventListener('click', (e) => mediaClickListener(e, message), { once: true, });
+    g_boundChangeCursor = changeCursor.bind(null, message);
+    document.addEventListener('mousedown', (e) => mediaClickListener(e, message), { once: true, });
+    document.addEventListener('mouseover', g_boundChangeCursor);
 };
 
 document.addEventListener('contextmenu', saveLastClickedImage);
