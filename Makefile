@@ -1,12 +1,14 @@
 js := \
 	content_scripts/*.js \
-	background/*.js
+	background/*.js \
+	browser_action/*.js
 locale_files := $(shell find _locales -type f)
 common_files := \
 	$(locale_files) \
 	manifest.json \
 	background/* \
 	content_scripts/* \
+	browser_action/* \
 	data/*
 firefox_files := \
 	$(common_files)
@@ -28,7 +30,7 @@ run:
 		run
 
 firefox: change_to_firefox
-	zip -r fix_image.xpi $(firefox_files)
+	zip fix_image.xpi $(firefox_files)
 
 chromium: change_to_chromium
 	zip -r fix_image.zip $(chromium_files)
