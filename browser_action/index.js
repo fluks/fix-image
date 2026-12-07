@@ -1,13 +1,15 @@
 const g_raiseImage = document.querySelector('#raise_image');
 
-function enableButton(button) {
+async function enableButton(button) {
     button.disabled = false;
-    button.addEventListener('click', () => {
-        browser.runtime.sendMessage({
+    button.addEventListener('click', async () => {
+        const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+        browser.tabs.sendMessage(tab.id, {
             fromBrowserAction: true,
             id: button.getAttribute('id'),
-            raiseImageChecked: document.querySelector('#raise_image').checked,
+            raiseImageChecked: g_raiseImage.checked,
         });
+        window.close();
     });
 }
 
