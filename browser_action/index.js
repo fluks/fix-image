@@ -22,7 +22,14 @@ function changeRaiseImage(e) {
     });
 }
 
+function localize() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+          el.textContent = browser.i18n.getMessage(el.dataset.i18n);
+    });
+}
+
 function main() {
+    localize();
     browser.storage.local.get('raiseImageChecked', (options) => {
         g_raiseImage.checked = options.raiseImageChecked;
     });
