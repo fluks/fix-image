@@ -1,6 +1,10 @@
 'use strict';
 
-const _M = browser.i18n.getMessage;
+const _M = browser.i18n.getMessage,
+    g_contexts = [
+        'image',
+        'video',
+    ];
 
 let g_numSeparator = 1;
 /**
@@ -9,32 +13,32 @@ let g_numSeparator = 1;
 const createSeparator = () => {
     return {
         id: 'separator' + g_numSeparator++,
-        contexts: [ 'image' ],
+        contexts: g_contexts,
         type: 'separator',
     };
 };
 
 browser.contextMenus.create({
     id: 'left-90',
-    contexts: [ 'image' ],
+    contexts: g_contexts,
     title: _M('contextMenuTitle_rotate_left_90'),
 });
 
 browser.contextMenus.create({
     id: 'left-180',
-    contexts: [ 'image' ],
+    contexts: g_contexts,
     title: _M('contextMenuTitle_rotate_left_180'),
 });
 
 browser.contextMenus.create({
     id: 'right-90',
-    contexts: [ 'image' ],
+    contexts: g_contexts,
     title: _M('contextMenuTitle_rotate_right_90'),
 });
 
 browser.contextMenus.create({
     id: 'right-180',
-    contexts: [ 'image' ],
+    contexts: g_contexts,
     title: _M('contextMenuTitle_rotate_right_180'),
 });
 
@@ -42,13 +46,13 @@ browser.contextMenus.create(createSeparator());
 
 browser.contextMenus.create({
     id: 'size-150',
-    contexts: [ 'image' ],
+    contexts: g_contexts,
     title: _M('contextMenuTitle_increase_size_150'),
 });
 
 browser.contextMenus.create({
     id: 'size-50',
-    contexts: [ 'image' ],
+    contexts: g_contexts,
     title: _M('contextMenuTitle_decrease_size_50'),
 });
 
@@ -56,13 +60,13 @@ browser.contextMenus.create(createSeparator());
 
 browser.contextMenus.create({
     id: 'free-resize',
-    contexts: [ 'image' ],
+    contexts: g_contexts,
     title: _M('contextMenuTitle_free_resize'),
 });
 
 browser.contextMenus.create({
     id: 'free-rotate',
-    contexts: [ 'image' ],
+    contexts: g_contexts,
     title: _M('contextMenuTitle_free_rotate'),
 });
 
@@ -81,7 +85,7 @@ browser.storage.local.get('raiseImageChecked').then(
     onStorageError);
 browser.contextMenus.create({
     id: 'raise-image',
-    contexts: [ 'image' ],
+    contexts: g_contexts,
     title: _M('contextMenuTitle_raise_image'),
     type: 'checkbox',
     checked: g_raiseImageChecked,
@@ -118,3 +122,28 @@ browser.contextMenus.onClicked.addListener(async (info, tab) => {
         console.error(`Doing action ${id} failed: ${error}`);
     }
 });
+
+async function injectContentScript(message, sender, sendResponse) {
+    if (!message.inject) {
+        return;
+    }
+
+    try {
+        const res = (await browser.tabs.query({
+            active: true,
+            currentWindow: true,
+        }))[0];
+        await browser.tabs.executeScript(res.id, {
+            allFrames: true,
+            file: '/content_scripts/fix_image.js',
+            matchAboutBlank: true,
+        });
+
+        return true;
+    }
+    catch (error) {
+        console.log(`Error injecting content script: ${error}`);
+    }
+}
+
+browser.runtime.onMessage.addListener(injectContentScript);

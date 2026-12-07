@@ -1,6 +1,6 @@
 {
     "extensionDescription": {
-        "message": "Rotate and resize images",
+        "message": "Rotate and resize images and videos",
         "description": "Description of the extension"
     },
     "contextMenuTitle_rotate_left_90": {
@@ -36,7 +36,7 @@
         "description": "ContextMenu title for freely rotating the image"
     },
     "contextMenuTitle_raise_image": {
-        "message": "Raise Image",
+        "message": "Raise",
         "description": "ContextMenu title for raising the image on top of other elements"
     }
 }

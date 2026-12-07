@@ -16,7 +16,7 @@ chromium_files := \
 firefox-bin := ~/programs/firefox_dev/firefox
 ff-profile := dev-edition-default
 
-.PHONY: run firefox chromium clean change_to_firefox change_to_chromium lint doc
+.PHONY: run firefox chromium clean change_to_firefox change_to_chromium lint doc supported_versions compare_install_and_source
 
 run:
 	 web-ext \
@@ -31,7 +31,7 @@ firefox: change_to_firefox
 	zip -r fix_image.xpi $(firefox_files)
 
 chromium: change_to_chromium
-	zip fix_image.zip $(chromium_files)
+	zip -r fix_image.zip $(chromium_files)
 
 change_to_firefox:
 	cp firefox/manifest.json .
@@ -43,10 +43,29 @@ lint:
 	# Check JSON syntax.
 	$(foreach file,$(locale_files),json_xs -f json < $(file) 1>/dev/null;)
 	eslint --env es6 $(js)
-	$(node) $(web-ext) lint --ignore-files=doc
+	web-ext lint --ignore-files=doc
 
 doc:
 	jsdoc -c conf.json -d doc $(js)
 
 clean:
 	rm manifest.json
+
+supported_versions:
+	# Set verbosity on command line: verbosity='-v{1,2}'
+	min_ext_ver.pl -b firefox,chrome $(verbosity) $(js)
+
+# usage: make compare_install_and_source install=PATH1 source=PATH2
+# where PATH1 is path to the installed addon in
+# ~/.mozilla/firefox/PROFILE/extensions/fiximage@fluks.xpi and PATH2 is
+# path to the generated xpi you can create with make firefox.
+tmp_install := /tmp/_install
+tmp_source := /tmp/_source
+compare_install_and_source:
+	@mkdir $(tmp_install)
+	@unzip -qqd $(tmp_install) $(install)
+	@rm -rf $(tmp_install)/META-INF
+	@mkdir $(tmp_source)
+	@unzip -qqd $(tmp_source) $(source)
+	diff -r $(tmp_install) $(tmp_source)
+	@rm -rf $(tmp_install) $(tmp_source)
