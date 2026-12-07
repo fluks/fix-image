@@ -6,6 +6,7 @@ if (window.fixImageLoaded) {
 }
 window.fixImageLoaded = true;
 
+const g_fixableElements = [ 'img', 'video', 'svg', 'canvas', 'picture', ];
 let g_lastClickedImage = null;
 
 /**
@@ -180,7 +181,7 @@ const dispatchOperation = (message) => {
      * image is null. Find the image by src.
      */
     if (!g_lastClickedImage) {
-        g_lastClickedImage = Array.from(document.getElementsByTagName('img'))
+        g_lastClickedImage = Array.from(document.querySelectorAll(g_fixableElements.join(',')))
             .find(i => i.src === message.src);
         if (!g_lastClickedImage) {
             console.log(`Can't find image with src: ${message.src}`);
