@@ -1,7 +1,116 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Svg Vector Icons : http://www.onlinewebfonts.com/icon -->
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 1000 1000" enable-background="new 0 0 1000 1000" xml:space="preserve">
-<metadata> Svg Vector Icons : http://www.onlinewebfonts.com/icon </metadata>
-<g><path d="M669,753.9c-53.2,39.9-115.5,59.8-179.2,58.9c-8.4-0.1-78.5-11.8-84.5-13.8c-2.9-1-58-25.8-58.3-26c-25.6-15-49-33.8-69.6-55.7c-0.3-0.3-21.7-25.9-22.9-27.6c-41.9-55.9-72.8-137.2-72.8-214.3H255l-122.5-196L10,475.5h73.5c0,90.5,33.5,185,78.4,254.4c0.6,1,46.6,59.9,47.3,60.7c26.9,28.8,57.4,53,90.5,72.5c0.9,0.5,56.6,27.3,65.4,30.5c4.2,1.5,28.1,8.9,36,10.9c5.3,1.3,50.1,9.4,52.8,9.7c13.5,1.4,26.9,2.4,40.3,2.4c81.9,0,161.7-26.8,230.3-78c21.8-16.4,27.1-48.6,11.8-72C720.9,743.2,690.8,737.5,669,753.9 M331,246.1c53.2-39.9,115.5-59.8,179.2-58.9c8.4,0.1,78.5,11.8,84.5,13.8c2.9,1,58,25.8,58.4,26c25.6,15,49,33.8,69.6,55.7c0.3,0.3,21.7,25.9,22.9,27.6c41.8,55.9,72.8,137.2,72.8,214.3H745l122.5,196l122.5-196h-73.5c0-90.5-33.5-185-78.4-254.4c-0.5-1-46.5-59.9-47.3-60.7c-26.9-28.8-57.4-53-90.5-72.5c-0.9-0.5-56.6-27.3-65.4-30.5c-4.2-1.5-28.1-8.9-36-10.9c-5.3-1.3-50.2-9.4-52.8-9.7c-13.5-1.4-26.9-2.4-40.3-2.4c-81.9,0-161.7,26.8-230.3,78c-21.8,16.4-27.1,48.6-11.8,72C279.1,256.8,309.2,262.5,331,246.1"/></g>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 128 128"
+   width="128"
+   height="128"
+   fill="none"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="torn_placeholder_icon.svg"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview5"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="6.2019157"
+     inkscape:cx="65.383023"
+     inkscape:cy="61.755112"
+     inkscape:window-width="1920"
+     inkscape:window-height="1040"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg5" />
+  <defs
+     id="defs2">
+    <clipPath
+       id="left-half">
+      <path
+         d="M 0,0 H 63 L 57,96 H 0 Z"
+         id="path1" />
+    </clipPath>
+    <clipPath
+       id="right-half">
+      <path
+         d="m 67,0 h 61 V 96 H 61 Z"
+         id="path2" />
+    </clipPath>
+  </defs>
+  <!-- Left torn half -->
+  <g
+     clip-path="url(#left-half)"
+     transform="rotate(-4,257.04833,55.858861)"
+     id="g3">
+    <rect
+       x="10"
+       y="10"
+       width="108"
+       height="76"
+       rx="7"
+       fill="#f3f4f6"
+       stroke="#64748b"
+       stroke-width="3"
+       id="rect2" />
+    <circle
+       cx="87"
+       cy="31"
+       r="9"
+       fill="#fbbf24"
+       id="circle2" />
+    <path
+       d="M 18,76 43,47 59,65 74,50 105,78"
+       fill="#cbd5e1"
+       stroke="#64748b"
+       stroke-width="3"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path3" />
+  </g>
+  <!-- Right torn half -->
+  <g
+     clip-path="url(#right-half)"
+     transform="rotate(4,-129.04833,55.858861)"
+     id="g4">
+    <rect
+       x="10"
+       y="10"
+       width="108"
+       height="76"
+       rx="7"
+       fill="#f3f4f6"
+       stroke="#64748b"
+       stroke-width="3"
+       id="rect3" />
+    <circle
+       cx="87"
+       cy="31"
+       r="9"
+       fill="#fbbf24"
+       id="circle3" />
+    <path
+       d="M 18,76 43,47 59,65 74,50 105,78"
+       fill="#cbd5e1"
+       stroke="#64748b"
+       stroke-width="3"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path4" />
+  </g>
+  <!-- Small white gap emphasizes the tear -->
+  <path
+     d="m 63,22.717722 -4,13 6,10 -5,12 6,12 -6,13 4,13 -4,10.999998"
+     stroke="#ffffff"
+     stroke-width="5"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="path5" />
 </svg>
