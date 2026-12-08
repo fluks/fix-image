@@ -1,0 +1,45 @@
+{
+    "manifest_version": 2,
+    "name": "Fix Image",
+    "version": "0.2.1",
+    "description": "__MSG_extensionDescription__",
+
+    "default_locale": "en",
+
+    "icons": {
+        "48": "data/logo.svg"
+    },
+
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "fiximage@fluks",
+            "data_collection_permissions": {
+                "required": ["none"]
+            }
+        }
+    },
+
+    "background": {
+        "scripts": [ "background/background.js" ]
+    },
+
+    "browser_action": {
+        "browser_style": true,
+        "default_icon": {
+            "16": "data/logo.svg",
+            "48": "data/logo.svg",
+            "96": "data/logo.svg",
+            "128": "data/logo.svg"
+        },
+        "default_title": "Fix Image",
+        "default_popup": "browser_action/index.html"
+    },
+
+    "web_accessible_resources": [ "/content_scripts/rotate.svg" ],
+
+    "permissions": [
+        "storage",
+        "activeTab",
+        "contextMenus"
+    ]
+}
