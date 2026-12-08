@@ -18,7 +18,23 @@ chromium_files := \
 firefox-bin := ~/programs/firefox_dev/firefox
 ff-profile := dev-edition-default
 
-.PHONY: run firefox chromium clean change_to_firefox change_to_chromium lint doc supported_versions compare_install_and_source
+android-device=$(shell adb devices | head -2 | tail -1 | cut -f 1)
+
+version_suffix := $(shell grep -o '[0-9]\.[0-9]\.[0-9]' manifest.json | head -1 | sed 's/\./_/g')
+
+.PHONY:
+	run \
+	run-firefox-android \
+	firefox \
+	chromium \
+	clean \
+	change_to_firefox \
+	change_to_chromium \
+	lint \
+	doc \
+	supported_versions \
+	compare_install_and_source \
+	show-doc
 
 run:
 	 web-ext \
@@ -29,11 +45,18 @@ run:
 		-p $(ff-profile) \
 		run
 
+run-firefox-android:
+	web-ext run \
+	   --target=firefox-android \
+	   --android-device=$(android-device) \
+	   --firefox-apk=org.mozilla.fenix \
+	   --firefox-apk-component=HomeActivity
+
 firefox: change_to_firefox
-	zip fix_image.xpi $(firefox_files)
+	zip fix-image-$(version_suffix).xpi $(firefox_files)
 
 chromium: change_to_chromium
-	zip -r fix_image.zip $(chromium_files)
+	zip fix-image-$(version_suffix).xpi $(chromium_files)
 
 change_to_firefox:
 	cp firefox/manifest.json .
@@ -43,8 +66,8 @@ change_to_chromium:
 
 lint:
 	# Check JSON syntax.
-	$(foreach file,$(locale_files),json_xs -f json < $(file) 1>/dev/null;)
-	eslint --env es6 $(js)
+	$(foreach file,$(locale_files),python3 -m json.tool < $(file) 1>/dev/null || exit;)
+	eslint $(js)
 	web-ext lint --ignore-files=doc
 
 doc:
@@ -55,7 +78,7 @@ clean:
 
 supported_versions:
 	# Set verbosity on command line: verbosity='-v{1,2}'
-	min_ext_ver.pl -b firefox,chrome $(verbosity) $(js)
+	min_ext_ver.pl -b firefox,chrome,andr $(verbosity) $(js)
 
 # usage: make compare_install_and_source install=PATH1 source=PATH2
 # where PATH1 is path to the installed addon in
@@ -71,3 +94,6 @@ compare_install_and_source:
 	@unzip -qqd $(tmp_source) $(source)
 	diff -r $(tmp_install) $(tmp_source)
 	@rm -rf $(tmp_install) $(tmp_source)
+
+show-doc:
+	$(shell firefox file://$(shell readlink -f doc/index.html))
