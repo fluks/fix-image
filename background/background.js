@@ -123,7 +123,12 @@ browser.contextMenus.onClicked.addListener(async (info, tab) => {
     }
 });
 
-async function injectContentScript(message, sender, sendResponse) {
+/** Inject content script if browser action opened.
+ * @param message {Object} If from browser action.
+ * @function injectContentScript
+ * @async
+ */
+async function injectContentScript(message) {
     if (!message.inject) {
         return;
     }
@@ -146,4 +151,16 @@ async function injectContentScript(message, sender, sendResponse) {
     }
 }
 
+/** @param changes {Object}
+ * @param area {String}
+ * @function changeRaiseImage
+ */
+const changeRaiseImage = (changes, area) => {
+    if ('raiseImageChecked' in changes) {
+        g_raiseImageChecked = changes.raiseImageChecked.newValue;
+        browser.contextMenus.update('raise-image', { checked: g_raiseImageChecked, });
+    }
+};
+
 browser.runtime.onMessage.addListener(injectContentScript);
+browser.storage.onChanged.addListener(changeRaiseImage);
