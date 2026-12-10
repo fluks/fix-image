@@ -16,6 +16,6 @@ You can use from the context menu or from the toolbar but the context menu is a 
 ![Toolbar Popup](screenshots/firefox/toolbar-popup.png)
 ![Rotating](screenshots/firefox/rotating.png)
 
-##License
+## License
 
 GPLv3.
