@@ -9,7 +9,8 @@ common_files := \
 	background/* \
 	content_scripts/* \
 	browser_action/* \
-	data/*
+	data/* \
+	LICENSE
 firefox_files := \
 	$(common_files)
 chromium_files := \
