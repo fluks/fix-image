@@ -3,3 +3,5 @@ doc/
 *.zip
 *.xpi
 TODO
+node_modules/
+manifest.json
