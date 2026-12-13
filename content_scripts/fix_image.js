@@ -1,12 +1,19 @@
 'use strict';
 
-(function() {
+(async function() {
 if (window.fixImageLoaded) {
     return;
 }
 window.fixImageLoaded = true;
 
-const g_fixableElements = [ 'img', 'video', 'svg', 'canvas', 'picture', ];
+const isAndroid = async () => {
+    const res = await browser.runtime.sendMessage({ getPlatform: true, });
+
+    return res.isAndroid;
+};
+
+const g_fixableElements = [ 'img', 'video', 'svg', 'canvas', 'picture', ],
+    G_IS_ANDROID = await isAndroid();
 let g_lastClickedImage = null;
 
 /**
@@ -84,33 +91,42 @@ const doOperationOnImage = (message) => {
  */
 const startResizing = (e) => {
     e.preventDefault();
-    g_lastClickedImage.removeEventListener('mousedown', startResizing);
+    g_lastClickedImage.removeEventListener(G_IS_ANDROID ? 'touchstart' : 'mousedown', startResizing);
 
-    const oldX = e.clientX,
+    const _e = G_IS_ANDROID ? e.touches[0] : e;
+    const oldX = _e.clientX,
           oldWidth = g_lastClickedImage.width,
           oldHeight = g_lastClickedImage.height;
     
     const resize = (ev) => {
-        g_lastClickedImage.width = ev.clientX - oldX;
-        g_lastClickedImage.height = (ev.clientX - oldX) / oldWidth * oldHeight;
+        ev.preventDefault();
+        const _ev = G_IS_ANDROID ? ev.touches[0] : ev;
+        g_lastClickedImage.width = _ev.clientX - oldX;
+        g_lastClickedImage.height = (_ev.clientX - oldX) / oldWidth * oldHeight;
     };
 
     const stopResizing = () => {
-        document.removeEventListener('mousemove', resize);
-        document.removeEventListener('mouseup', stopResizing);
+        document.removeEventListener(G_IS_ANDROID ? 'touchmove' : 'mousemove', resize);
+        document.removeEventListener(G_IS_ANDROID ? 'touchend' : 'mouseup', stopResizing);
+        if (G_IS_ANDROID) {
+            document.removeEventListener('touchcancel', stopResizing);
+        }
         g_lastClickedImage.style.cursor = 'default';
         g_lastClickedImage = null;
     };
 
-    document.addEventListener('mousemove', resize);
-    document.addEventListener('mouseup', stopResizing);
+    document.addEventListener(G_IS_ANDROID ? 'touchmove' : 'mousemove', resize, { passive: false, });
+    document.addEventListener(G_IS_ANDROID ? 'touchend' : 'mouseup', stopResizing);
+    if (G_IS_ANDROID) {
+        document.addEventListener('touchcancel', stopResizing);
+    }
 };
 
 /**
  */
 const freelyResizeImage = () => {
     g_lastClickedImage.style.cursor = 'nwse-resize';
-    g_lastClickedImage.addEventListener('mousedown', startResizing);
+    g_lastClickedImage.addEventListener(G_IS_ANDROID ? 'touchstart' : 'mousedown', startResizing, { passive: false, });
 };
 
 /**
@@ -134,28 +150,36 @@ const mouseAngle = (newX, newY, oldX, oldY) => {
  */
 const startRotating = (e) => {
     e.preventDefault();
-    g_lastClickedImage.removeEventListener('mousedown', startRotating);
+    g_lastClickedImage.removeEventListener(G_IS_ANDROID ? 'touchstart' : 'mousedown', startRotating);
 
     // Center of image.
     /*const oldX = g_lastClickedImage.offsetLeft + (g_lastClickedImage.width / 2),*/
     /*oldY = g_lastClickedImage.offsetTop + (g_lastClickedImage.height / 2);*/
-    const oldX = e.clientX,
-          oldY = e.clientY;
+    const _e = G_IS_ANDROID ? e.touches[0] : e;
+    const oldX = _e.clientX,
+          oldY = _e.clientY;
 
     const rotate = (ev) => {
-        const angle = mouseAngle(ev.clientX, ev.clientY, oldX, oldY);
+        ev.preventDefault();
+        const _ev = G_IS_ANDROID ? ev.touches[0] : ev;
+        const angle = mouseAngle(_ev.clientX, _ev.clientY, oldX, oldY);
         g_lastClickedImage.style.setProperty('transform', `rotate(${angle}deg)`, 'important');
     };
 
     const stopRotating = () => {
-        document.removeEventListener('mousemove', rotate);
-        document.removeEventListener('mouseup', stopRotating);
+        document.removeEventListener(G_IS_ANDROID ? 'touchmove' : 'mousemove', rotate);
+        document.removeEventListener(G_IS_ANDROID ? 'touchend' : 'mouseup', stopRotating);
+        if (G_IS_ANDROID)
+            document.removeEventListener('touchcancel', stopRotating);
         g_lastClickedImage.style.cursor = 'default';
         g_lastClickedImage = null;
     };
 
-    document.addEventListener('mousemove', rotate);
-    document.addEventListener('mouseup', stopRotating);
+    document.addEventListener(G_IS_ANDROID ? 'touchmove' : 'mousemove', rotate, { passive: false, });
+    document.addEventListener(G_IS_ANDROID ? 'touchend' : 'mouseup', stopRotating);
+    if (G_IS_ANDROID) {
+        document.addEventListener('touchcancel', stopRotating);
+    }
 };
 
 /**
@@ -163,7 +187,7 @@ const startRotating = (e) => {
 const freelyRotateImage = () => {
     const cursorUrl = browser.runtime.getURL('/content_scripts/rotate.svg');
     g_lastClickedImage.style.cursor = `url(${cursorUrl}), auto`;
-    g_lastClickedImage.addEventListener('mousedown', startRotating);
+    g_lastClickedImage.addEventListener(G_IS_ANDROID ? 'touchstart' : 'mousedown', startRotating, { passive: false, });
 };
 
 /**
