@@ -23,7 +23,7 @@ async function enableButton(button) {
  * @async
  */
 async function injectContentScript() {
-    const res = await browser.runtime.sendMessage({ inject: true, });
+    await browser.runtime.sendMessage({ inject: true, });
     Array.from(document.querySelectorAll('button')).forEach(b => enableButton(b));
 }
 

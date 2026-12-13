@@ -24,7 +24,7 @@ const newTransform = (transform, rotation) => {
     if (!transform)
         return `rotate(${rotation}deg)`;
 
-    const match = transform.match(/rotate\( *(-?[\.0-9]+) *(\w*) *\)/);
+    const match = transform.match(/rotate\( *(-?[.0-9]+) *(\w*) *\)/);
     if (!match)
         return `${transform} rotate(${rotation}deg)`;
 
@@ -49,7 +49,7 @@ const newTransform = (transform, rotation) => {
             console.log(`Invalid measure unit in rotate(): ${match[2]}`);
     }
     rotation = Math.round(rotation);
-    transform = transform.replace(/rotate\([^\)]*\)/, `rotate(${rotation}deg)`);
+    transform = transform.replace(/rotate\([^)]*\)/, `rotate(${rotation}deg)`);
 
     return transform;
 };
