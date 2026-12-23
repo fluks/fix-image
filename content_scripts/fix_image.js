@@ -86,12 +86,25 @@ const doOperationOnImage = (message) => {
     g_lastClickedImage = null;
 };
 
+/** This click handler does nothing to prevent normal browser action when mouse
+ * button is released on a media file, such as following a link on free rotating
+ * or resizing.
+ * @param e {MouseEvent}
+ * @function listenForNextClick
+ */
+const listenForNextClick = (e) => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+};
+
 /**
  * @param e
  */
 const startResizing = (e) => {
     e.preventDefault();
     g_lastClickedImage.removeEventListener(G_IS_ANDROID ? 'touchstart' : 'mousedown', startResizing);
+
+    e.target.addEventListener('click', listenForNextClick, { capture: true, once: true, });
 
     const _e = G_IS_ANDROID ? e.touches[0] : e;
     const oldX = _e.clientX,
@@ -152,9 +165,8 @@ const startRotating = (e) => {
     e.preventDefault();
     g_lastClickedImage.removeEventListener(G_IS_ANDROID ? 'touchstart' : 'mousedown', startRotating);
 
-    // Center of image.
-    /*const oldX = g_lastClickedImage.offsetLeft + (g_lastClickedImage.width / 2),*/
-    /*oldY = g_lastClickedImage.offsetTop + (g_lastClickedImage.height / 2);*/
+    e.target.addEventListener('click', listenForNextClick, { capture: true, once: true, });
+
     const _e = G_IS_ANDROID ? e.touches[0] : e;
     const oldX = _e.clientX,
           oldY = _e.clientY;
@@ -257,6 +269,7 @@ let g_boundChangeCursor;
  */
 const mediaClickListener = (event_, message) => {
     event_.preventDefault();
+    event_.stopImmediatePropagation();
 
     document.removeEventListener('mouseover', g_boundChangeCursor);
 
@@ -303,7 +316,10 @@ const actionFromBrowserAction = (message) => {
     }
 
     g_boundChangeCursor = changeCursor.bind(null, message);
-    document.addEventListener('mousedown', (e) => mediaClickListener(e, message), { once: true, });
+    document.addEventListener('click', (e) => mediaClickListener(e, message), {
+        once: true,
+        capture: true,
+    });
     document.addEventListener('mouseover', g_boundChangeCursor);
 };
 
