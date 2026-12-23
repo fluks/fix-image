@@ -102,7 +102,6 @@ const listenForNextClick = (e) => {
  */
 const startResizing = (e) => {
     e.preventDefault();
-    g_lastClickedImage.removeEventListener(G_IS_ANDROID ? 'touchstart' : 'mousedown', startResizing);
 
     e.target.addEventListener('click', listenForNextClick, { capture: true, once: true, });
 
@@ -113,6 +112,7 @@ const startResizing = (e) => {
     
     const resize = (ev) => {
         ev.preventDefault();
+
         const _ev = G_IS_ANDROID ? ev.touches[0] : ev;
         g_lastClickedImage.width = _ev.clientX - oldX;
         g_lastClickedImage.height = (_ev.clientX - oldX) / oldWidth * oldHeight;
@@ -120,18 +120,18 @@ const startResizing = (e) => {
 
     const stopResizing = () => {
         document.removeEventListener(G_IS_ANDROID ? 'touchmove' : 'mousemove', resize);
-        document.removeEventListener(G_IS_ANDROID ? 'touchend' : 'mouseup', stopResizing);
-        if (G_IS_ANDROID) {
-            document.removeEventListener('touchcancel', stopResizing);
-        }
         g_lastClickedImage.style.cursor = 'default';
         g_lastClickedImage = null;
     };
 
     document.addEventListener(G_IS_ANDROID ? 'touchmove' : 'mousemove', resize, { passive: false, });
-    document.addEventListener(G_IS_ANDROID ? 'touchend' : 'mouseup', stopResizing);
+    document.addEventListener(G_IS_ANDROID ? 'touchend' : 'mouseup', stopResizing, {
+        once: true,
+    });
     if (G_IS_ANDROID) {
-        document.addEventListener('touchcancel', stopResizing);
+        document.addEventListener('touchcancel', stopResizing, {
+            once: true,
+        });
     }
 };
 
@@ -139,7 +139,10 @@ const startResizing = (e) => {
  */
 const freelyResizeImage = () => {
     g_lastClickedImage.style.cursor = 'nwse-resize';
-    g_lastClickedImage.addEventListener(G_IS_ANDROID ? 'touchstart' : 'mousedown', startResizing, { passive: false, });
+    g_lastClickedImage.addEventListener(G_IS_ANDROID ? 'touchstart' : 'mousedown', startResizing, {
+        passive: false,
+        once: true,
+    });
 };
 
 /**
@@ -163,7 +166,6 @@ const mouseAngle = (newX, newY, oldX, oldY) => {
  */
 const startRotating = (e) => {
     e.preventDefault();
-    g_lastClickedImage.removeEventListener(G_IS_ANDROID ? 'touchstart' : 'mousedown', startRotating);
 
     e.target.addEventListener('click', listenForNextClick, { capture: true, once: true, });
 
@@ -173,6 +175,7 @@ const startRotating = (e) => {
 
     const rotate = (ev) => {
         ev.preventDefault();
+
         const _ev = G_IS_ANDROID ? ev.touches[0] : ev;
         const angle = mouseAngle(_ev.clientX, _ev.clientY, oldX, oldY);
         g_lastClickedImage.style.setProperty('transform', `rotate(${angle}deg)`, 'important');
@@ -180,17 +183,18 @@ const startRotating = (e) => {
 
     const stopRotating = () => {
         document.removeEventListener(G_IS_ANDROID ? 'touchmove' : 'mousemove', rotate);
-        document.removeEventListener(G_IS_ANDROID ? 'touchend' : 'mouseup', stopRotating);
-        if (G_IS_ANDROID)
-            document.removeEventListener('touchcancel', stopRotating);
         g_lastClickedImage.style.cursor = 'default';
         g_lastClickedImage = null;
     };
 
     document.addEventListener(G_IS_ANDROID ? 'touchmove' : 'mousemove', rotate, { passive: false, });
-    document.addEventListener(G_IS_ANDROID ? 'touchend' : 'mouseup', stopRotating);
+    document.addEventListener(G_IS_ANDROID ? 'touchend' : 'mouseup', stopRotating, {
+        once: true,
+    });
     if (G_IS_ANDROID) {
-        document.addEventListener('touchcancel', stopRotating);
+        document.addEventListener('touchcancel', stopRotating, {
+            once: true,
+        });
     }
 };
 
@@ -199,7 +203,10 @@ const startRotating = (e) => {
 const freelyRotateImage = () => {
     const cursorUrl = browser.runtime.getURL('/content_scripts/rotate.svg');
     g_lastClickedImage.style.cursor = `url(${cursorUrl}), auto`;
-    g_lastClickedImage.addEventListener(G_IS_ANDROID ? 'touchstart' : 'mousedown', startRotating, { passive: false, });
+    g_lastClickedImage.addEventListener(G_IS_ANDROID ? 'touchstart' : 'mousedown', startRotating, {
+        passive: false,
+        once: true,
+    });
 };
 
 /**
