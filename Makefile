@@ -57,7 +57,7 @@ firefox: change_to_firefox
 	zip fix-image-$(version_suffix).xpi $(firefox_files)
 
 chromium: change_to_chromium
-	zip fix-image-$(version_suffix).xpi $(chromium_files)
+	zip fix-image-$(version_suffix).zip $(chromium_files)
 
 change_to_firefox:
 	cp firefox/manifest.json .
