@@ -9,6 +9,7 @@ You can use from the context menu or from the toolbar but the context menu is a 
 ## Install
 
 [Firefox Add-Ons](https://addons.mozilla.org/en-US/firefox/addon/fix-image/)
+
 [Chrome Web Store](https://chromewebstore.google.com/detail/fix-image/acpebigbdkigekalpbjecmofepimimmh)
 
 ## Screenshots
